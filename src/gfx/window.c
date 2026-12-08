@@ -60,7 +60,13 @@ static void error_callback(int code, const char *description) {
     fprintf(stderr, "GLFW error %d: %s\n", code, description);
 }
 
-void window_create(FWindow init, FWindow destroy, FWindow tick, FWindow update, FWindow render) {
+void window_create(
+    const FWindow init,
+    const FWindow destroy,
+    const FWindow tick,
+    const FWindow update,
+    const FWindow render
+) {
     window.init = init;
     window.destroy = destroy;
     window.tick = tick;
@@ -126,19 +132,19 @@ static void init() {
     window.init();
 }
 
-static void destroy(void) {
+static void destroy() {
     window.destroy();
     glfwTerminate();
 }
 
-static void tick(void) {
+static void tick() {
     window.ticks++;
     button_array_tick(GLFW_MOUSE_BUTTON_LAST, window.mouse.buttons);
     button_array_tick(GLFW_KEY_LAST, window.keyboard.keys);
     window.tick();
 }
 
-static void update(void) {
+static void update() {
     button_array_update(GLFW_MOUSE_BUTTON_LAST, window.mouse.buttons);
     button_array_update(GLFW_KEY_LAST, window.keyboard.keys);
     window.update();
@@ -147,12 +153,12 @@ static void update(void) {
     window.mouse.delta = GLMS_VEC2_ZERO;
 }
 
-static void render(void) {
+static void render() {
     window.frames++;
     window.render();
 }
 
-void window_loop(void) {
+void window_loop() {
     init();
 
     while (!glfwWindowShouldClose(window.handle)) {
@@ -172,7 +178,7 @@ void window_loop(void) {
         }
 
         // tick processing
-        const u64 NS_PER_TICK = (NS_PER_SECOND / 60);
+        constexpr u64 NS_PER_TICK = (NS_PER_SECOND / 60);
         u64 tick_time = window.frame_delta + window.tick_remainder;
         while (tick_time > NS_PER_TICK) {
             tick();
@@ -190,10 +196,10 @@ void window_loop(void) {
     exit(0);
 }
 
-void mouse_set_grabbed(bool grabbed) {
+void mouse_set_grabbed(const bool grabbed) {
     glfwSetInputMode(window.handle, GLFW_CURSOR, grabbed ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
 }
 
-bool mouse_get_grabbed(void) {
+bool mouse_get_grabbed() {
     return glfwGetInputMode(window.handle, GLFW_CURSOR) == GLFW_CURSOR_DISABLED;
 }

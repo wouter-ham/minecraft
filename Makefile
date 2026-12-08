@@ -13,7 +13,7 @@ ifeq ($(UNAME_S), Darwin)
 endif
 
 ifeq ($(UNAME_S), Linux)
-	LDFLAGS += -ldl -lpthread -lwayland-client
+	LDFLAGS += -ldl -lpthread
 endif
 
 SRC  = $(wildcard src/**/*.c) $(wildcard src/*.c) $(wildcard src/**/**/*.c) $(wildcard src/**/**/**/*.c)
@@ -31,7 +31,7 @@ dirs:
 libs:
 	cd lib/cglm && cmake . -DCGLM_STATIC=ON -DCMAKE_C_FLAGS="-Wno-error=array-parameter -Wno-error=stringop-overflow -Wno-error=array-bounds" && make
 	cd lib/glad && $(CC) -o src/glad.o -Iinclude -c src/glad.c
-	cd lib/glfw && cmake -DGLFW_USE_WAYLAND=ON . && make
+	cd lib/glfw && cmake -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF . && make
 	cd lib/noise && make
 
 run: all
